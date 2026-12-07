@@ -12,18 +12,27 @@ document.addEventListener('DOMContentLoaded', () => {
             // Create tags HTML
             const tagsHtml = project.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
 
+            // Explicit "Live" / "Code" links
+            const links = [];
+            if (project.link) links.push(`<a href="${project.link}" target="_blank" rel="noopener">Live &#8599;</a>`);
+            if (project.repo) links.push(`<a href="${project.repo}" target="_blank" rel="noopener">Code &#8599;</a>`);
+            const linksHtml = links.length ? `<div class="project-links">${links.join('')}</div>` : '';
+
             card.innerHTML = `
                 <h3 class="project-title">${project.title}</h3>
                 <p class="project-desc">${project.description}</p>
                 <div class="project-tags">
                     ${tagsHtml}
                 </div>
+                ${linksHtml}
             `;
 
-            // Add click event to open project link
-            card.addEventListener('click', () => {
-                if (project.link && project.link !== '#') {
-                    window.open(project.link, '_blank');
+            // Open the live project on click (or the code if there is no live version)
+            const target = project.link || project.repo;
+            card.addEventListener('click', (e) => {
+                if (e.target.closest('a')) return; // explicit links handle themselves
+                if (target && target !== '#') {
+                    window.open(target, '_blank');
                 }
             });
 
@@ -33,6 +42,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Initial render
     renderProjects();
+
+    // Keep the copyright year current
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
 
     // Smooth scrolling for navigation links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
