@@ -9,6 +9,12 @@ const projectsData = [
         repo: "https://github.com/Tsukoro/japanisch-schreiben"
     },
     {
+        title: "Homelessness in England: Peer Groups of Councils",
+        description: "Unsupervised learning on government data: clustering England's councils into peer groups by their homelessness profile, using feature engineering, PCA, a self-implemented Hopkins statistic and k-means++.",
+        tags: ["Python", "scikit-learn", "Clustering", "PCA"],
+        repo: "https://github.com/Tsukoro/homelessness-clustering-england"
+    },
+    {
         title: "Traffic Accidents in Kiel, Data Science Project",
         description: "A simple website, created for a university group project.",
         tags: ["Python", "Data Science", "Data Visualization"],
